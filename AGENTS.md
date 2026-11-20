@@ -178,15 +178,17 @@ icons are bullets (`assets/img/bullet-{gold,silver,bronze,green,ko}.svg`, swappe
 - Music: `duelTrack` in `SBG_CONFIG` is the song (`assets/audio/legendary-suit-man-ultimate-mix-
   tape.mp3`). Like Demon Time, the player glitches and swaps to that one song. Set it to `null`
   to keep the normal playlist in this theme.
-- It is the default until `defaultModeUntil` (Mon Nov 16, 2026), then new visitors get
-  `defaultModeAfter` (`'fancy'`) automatically. It stays in the dropdown. To retire it for good,
-  delete its `<option>` and its `.mode-duel` sections.
+- It was the default through Mon Nov 16, 2026, and `defaultMode` is now back to `'fancy'`. It
+  stays in the dropdown. To retire it for good, delete its `<option>` and its `.mode-duel`
+  sections. (`defaultModeUntil` / `defaultModeAfter` still work if a future temporary default
+  should switch back by itself.)
 
 The splash and default theme are controlled by the `window.SBG_CONFIG` block at the top of
 `index.html`. Edit the values there and nothing else needs to change:
 
 - `defaultMode` (`'fancy'`, `'optimized'`, `'demon'` or `'duel'`) is the theme for anyone who has
-  not picked one. It is currently `'duel'`. To force a new default on everyone, rename `modeKey` (for example `-v2` to `-v3`), which
+  not picked one. It is currently `'fancy'` (Duel Winners was the default for Night 21 week and is
+  still in the dropdown). To force a new default on everyone, rename `modeKey` (for example `-v2` to `-v3`), which
   makes the site ignore every previously saved choice once. A theme is only remembered after a visitor picks one
   from the dropdown, so changing this changes the first impression for everyone who never did.
 - `defaultModeUntil` (`YYYY-MM-DD`) is the date the default switches to `defaultModeAfter` on its

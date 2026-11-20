@@ -9,7 +9,7 @@ below. To log a Monday, add a new match object to the end of `matches` and updat
   "name": "Super Battle Golf League",
   "season": "S1",
   "seasonLabel": "Season 1: Monday League",
-  "updated": "Nov 10, 2026 · afternoon PT",
+  "updated": "Nov 20, 2026 · afternoon PT",
   "seasonEnd": "2026-12-31",
   "matches": [
     {
@@ -376,6 +376,26 @@ below. To log a Monday, add a new match object to the end of `matches` and updat
         { "player": "matticus",    "place": 7, "score": 3510, "holesWon": 5,  "holesDone": 30, "parDelta": 7,   "knockouts": 125 }
       ],
       "note": "A first for the league: Sandman and Cunder tied for the gold at 3840 points, matching each other on ten holes won and forty-one holes finished. The duel could not be settled, so they share the top spot. The match got so crazy that people were legit leaving their ball behind just to cause violence, and the laser spawns felt way heavier than usual, with lasers everywhere. Jester won the most holes, eleven, and still finished fifth. Rogue brought the best par at minus thirteen and 110 knockouts, good for the bronze. Princegames led the lobby with 147 knockouts on a single hole won. Matticus, fresh off his first gold, landed last. Hidden Plus sat this one out."
+    },
+    {
+      "date": "Mon Nov 16",
+      "label": "Night 22",
+      "holes": 45,
+      "image": "assets/img/nights/night-22.jpg",
+      "videos": [
+        { "label": "PrinceGames POV", "url": "https://www.youtube.com/watch?v=xKJ0-BLfDzk" }
+      ],
+      "results": [
+        { "player": "jester",      "place": 1, "score": 4170, "holesWon": 17, "holesDone": 43, "parDelta": 8,   "knockouts": 61 },
+        { "player": "cunder",      "place": 2, "score": 4005, "holesWon": 7,  "holesDone": 43, "parDelta": 11,  "knockouts": 96 },
+        { "player": "rogue",       "place": 3, "score": 3985, "holesWon": 5,  "holesDone": 36, "parDelta": -12, "knockouts": 126 },
+        { "player": "toiletduck",  "place": 4, "score": 3970, "holesWon": 5,  "holesDone": 41, "parDelta": -1,  "knockouts": 76 },
+        { "player": "sandman",     "place": 5, "score": 3900, "holesWon": 6,  "holesDone": 41, "parDelta": 13,  "knockouts": 93 },
+        { "player": "princegames", "place": 6, "score": 3850, "holesWon": 1,  "holesDone": 36, "parDelta": 9,   "knockouts": 139 },
+        { "player": "matticus",    "place": 7, "score": 3745, "holesWon": 4,  "holesDone": 26, "parDelta": 10,  "knockouts": 90 },
+        { "player": "muffluvv",    "place": 8, "score": 1415, "holesWon": 0,  "holesDone": 16, "parDelta": 11,  "knockouts": 20 }
+      ],
+      "note": "Jester is back on top with 4170 points and a league record seventeen holes won, his fifth gold and his first since Night 13. Cunder took second after finishing the same forty-three holes. Rogue grabbed the bronze with the best par in the lobby at minus twelve. Princegames led everyone with 139 knockouts on a single hole won, which is becoming a lifestyle. Matticus landed last of the regulars. And a big welcome to MuffLuvv, Rogue's wife, who played her very first Monday and picked a heck of a night to start. Hidden Plus and Slack sat this one out."
     }
   ]
 }
