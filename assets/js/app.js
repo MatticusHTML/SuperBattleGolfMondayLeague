@@ -764,17 +764,31 @@
   }
 
   // every replay on a night: `video` (one link) and/or `videos` ([{ label, url }], for POV recordings)
+  // a link can be YouTube (embedded) or a direct https video file such as .mkv or .mp4 (streams in our own
+  // player, with a download button). Direct files may carry an optional "size" text like "11.7 GB".
+  function isVideoFileUrl(url) {
+    return /^https:\/\/[^\s"'<>]+\.(mkv|mp4|webm|mov|m4v)(\?[^\s"'<>]*)?$/i.test(String(url || ''));
+  }
+
   function matchVideos(m) {
     var out = [];
-    function add(url, label) {
+    function add(url, label, size) {
       var id = youtubeVideoId(url);
       if (id) out.push({ id: id, label: label || '' });
+      else if (isVideoFileUrl(url)) out.push({ file: String(url), size: size || '', label: label || '' });
     }
     add(m.video, '');
     (Array.isArray(m.videos) ? m.videos : []).forEach(function (v) {
-      if (v) add(v.url, v.label);
+      if (v) add(v.url, v.label, v.size);
     });
     return out;
+  }
+
+  // data attributes the click handlers read to open the right player
+  function videoAttrs(v) {
+    return v.file
+      ? ' data-video-file="' + esc(v.file) + '" data-video-size="' + esc(v.size || '') + '"'
+      : ' data-video-id="' + esc(v.id) + '"';
   }
 
   function renderMatchVideo(m) {
@@ -782,8 +796,8 @@
     if (!vids.length) return '';
     var base = m.label || m.date || 'Match replay';
     return '<div class="match-actions">' + vids.map(function (v) {
-      return '<button type="button" class="match-video-btn" data-video-id="' + esc(v.id) +
-        '" data-video-label="' + esc(v.label ? base + ' · ' + v.label : base) + '">' +
+      return '<button type="button" class="match-video-btn"' + videoAttrs(v) +
+        ' data-video-label="' + esc(v.label ? base + ' · ' + v.label : base) + '">' +
         '&#9654; ' + esc(v.label || 'Video') + '</button>';
     }).join('') + '</div>';
   }
@@ -802,19 +816,34 @@
     var lb = document.getElementById('video-lightbox');
     if (!lb) return;
     var frame = document.getElementById('video-frame');
+    var player = document.getElementById('video-player');      // our own <video> for direct files
+    var fileBar = document.getElementById('video-file-bar');
+    var dlLink = document.getElementById('video-download');
+    var fileNote = document.getElementById('video-file-note');
     var cap = document.getElementById('video-lightbox-cap');
     var closeBtn = lb.querySelector('.lightbox-close');
     if (!frame) return;
+    var NOTE_OK = 'Streams straight from the link, and you can scrub around. Fullscreen is the square in the corner.';
+    var NOTE_BAD = 'This browser cannot play this file format inline (Chrome and Edge can, Safari and Firefox usually cannot). Use the download button.';
+
+    function stopPlayer() {
+      if (!player) return;
+      try { player.pause(); } catch (e) { /* ignore */ }
+      player.removeAttribute('src');
+      try { player.load(); } catch (e) { /* ignore */ }
+      player.hidden = true;
+      if (fileBar) fileBar.hidden = true;
+    }
 
     function closeVideo() {
       lb.hidden = true;
       lb.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('lightbox-open');
       frame.removeAttribute('src');
+      stopPlayer();
     }
 
-    function openVideo(id, label) {
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+    function showLightbox(label) {
       if (cap) cap.textContent = label;
       lb.hidden = false;
       lb.setAttribute('aria-hidden', 'false');
@@ -822,16 +851,48 @@
       closeBtn.focus();
     }
 
-    openVideoById = openVideo;
+    function openVideo(id, label) {
+      stopPlayer();
+      frame.hidden = false;
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      showLightbox(label);
+    }
+
+    // a direct video file: stream it in our own player and offer the download
+    function openVideoFile(url, label, size) {
+      if (!player || !isVideoFileUrl(url)) return;
+      frame.removeAttribute('src');
+      frame.hidden = true;
+      player.hidden = false;
+      if (fileNote) fileNote.textContent = NOTE_OK;
+      if (dlLink) {
+        dlLink.href = url;
+        dlLink.textContent = 'Download HD file' + (size ? ' (' + size + ')' : '');
+      }
+      if (fileBar) fileBar.hidden = false;
+      player.src = url;
+      var p = player.play();
+      if (p && p.catch) p.catch(function () { /* autoplay blocked: the viewer can press play */ });
+      showLightbox(label);
+    }
+
+    openVideoById = function (id, label, file, size) {
+      if (file) openVideoFile(file, label, size); else openVideo(id, label);
+    };
+
+    if (player) {
+      player.addEventListener('error', function () { if (fileNote && !player.hidden) fileNote.textContent = NOTE_BAD; });
+    }
 
     document.addEventListener('click', function (e) {
       var btn = e.target.closest('.match-video-btn');
       if (!btn) return;
-      openVideo(btn.getAttribute('data-video-id'), btn.getAttribute('data-video-label') || 'Match replay');
+      openVideoById(btn.getAttribute('data-video-id'), btn.getAttribute('data-video-label') || 'Match replay',
+        btn.getAttribute('data-video-file'), btn.getAttribute('data-video-size'));
     });
 
     lb.addEventListener('click', function (e) {
-      if (e.target === frame) return;
+      if (e.target === frame || e.target.closest('#video-player, #video-file-bar')) return;
       closeVideo();
     });
 
@@ -1051,7 +1112,6 @@
   /* ---------- replays popup: every night that has a video ---------- */
   function replayItem(entry) {
     var m = entry.match, v = entry.video;
-    var id = v.id;
     var winners = (m.results || []).filter(function (r) { return r.place === 1; })
       .map(function (r) { return r.player; });
     var name = (m.label || m.date || 'Match replay') + (v.label ? ' · ' + v.label : '');
@@ -1067,8 +1127,8 @@
         : '<span class="portrait replay-thumb" style="--pc:' + esc(w.color) + '">' + esc(firstInitial(w.name)) + '</span>';
     }
 
-    return '<li><button type="button" class="replay-item" data-video-id="' + esc(id) +
-      '" data-video-label="' + esc(caption) + '">' + thumb +
+    return '<li><button type="button" class="replay-item"' + videoAttrs(v) +
+      ' data-video-label="' + esc(caption) + '">' + thumb +
       '<span class="replay-meta"><span class="replay-name">' + esc(name) + '</span>' +
         (sub ? '<span class="replay-sub">' + esc(sub) + '</span>' : '') +
         (winners.length ? '<span class="replay-won">Won by ' +
@@ -1119,7 +1179,8 @@
     list.addEventListener('click', function (e) {
       var item = e.target.closest('.replay-item');
       if (!item || !openVideoById) return;
-      openVideoById(item.getAttribute('data-video-id'), item.getAttribute('data-video-label') || 'Match replay');
+      openVideoById(item.getAttribute('data-video-id'), item.getAttribute('data-video-label') || 'Match replay',
+        item.getAttribute('data-video-file'), item.getAttribute('data-video-size'));
     });
 
     // capture phase: while a video is open on top, Escape closes only the video

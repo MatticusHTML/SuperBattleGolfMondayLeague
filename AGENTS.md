@@ -147,6 +147,20 @@ of `video`:
 Each entry gets its own labeled button on the match card and its own row in the popup. `video`
 and `videos` can be combined, and a night with only `video` keeps working as before.
 
+**Direct video files (HD, uncompressed):** an entry's `url` can also be a direct `https` link to a
+video file ending in `.mkv`, `.mp4`, `.webm`, `.mov` or `.m4v`. Instead of the YouTube embed it opens
+in the site's own player, streams from the link (scrubbing works if the host allows byte ranges),
+and shows a **Download HD file** button under it. Add an optional `"size"` like `"11.7 GB"` so the
+button warns people how big the download is:
+
+```json
+{ "label": "PrinceGames POV (HD)", "size": "11.7 GB", "url": "https://example.com/assets/video.mkv" }
+```
+
+Spaces in the link must be written as `%20`. Chrome and Edge play `.mkv` inline, Safari and Firefox
+usually do not, so for them the player shows a note and the download button still works. Those
+files live on the owner's other site, not in this repo (they are far too big for GitHub Pages).
+
 ## Themes, opening splash and default theme
 
 The theme dropdown in the top bar has four choices. The visible names are in `index.html`

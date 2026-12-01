@@ -175,8 +175,13 @@ window.SBG_CONFIG = {
     <button type="button" class="lightbox-close" aria-label="Close video">&times;</button>
     <div class="video-frame-wrap">
       <iframe id="video-frame" title="Match replay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <video id="video-player" controls playsinline preload="metadata" hidden></video>
     </div>
     <div class="lightbox-cap" id="video-lightbox-cap"></div>
+    <div class="video-file-bar" id="video-file-bar" hidden>
+      <a class="video-download" id="video-download" href="#" target="_blank" rel="noopener" download>Download HD file</a>
+      <span class="video-file-note" id="video-file-note"></span>
+    </div>
   </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

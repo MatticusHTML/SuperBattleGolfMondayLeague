@@ -9,7 +9,7 @@ below. To log a Monday, add a new match object to the end of `matches` and updat
   "name": "Super Battle Golf League",
   "season": "S1",
   "seasonLabel": "Season 1: Monday League",
-  "updated": "Nov 20, 2026 · afternoon PT",
+  "updated": "Dec 1, 2026 · afternoon PT",
   "seasonEnd": "2026-12-31",
   "matches": [
     {
@@ -396,6 +396,44 @@ below. To log a Monday, add a new match object to the end of `matches` and updat
         { "player": "muffluvv",    "place": 8, "score": 1415, "holesWon": 0,  "holesDone": 16, "parDelta": 11,  "knockouts": 20 }
       ],
       "note": "Jester is back on top with 4170 points and a league record seventeen holes won, his fifth gold and his first since Night 13. Cunder took second after finishing the same forty-three holes. Rogue grabbed the bronze with the best par in the lobby at minus twelve. Princegames led everyone with 139 knockouts on a single hole won, which is becoming a lifestyle. Matticus landed last of the regulars. And a big welcome to MuffLuvv, Rogue's wife, who played her very first Monday and picked a heck of a night to start. Hidden Plus and Slack sat this one out."
+    },
+    {
+      "date": "Mon Nov 23",
+      "label": "Night 23",
+      "holes": 45,
+      "videos": [
+        { "label": "PrinceGames POV", "url": "https://youtu.be/NgyOUztVtnM" }
+      ],
+      "results": [
+        { "player": "sandman",     "place": 1, "score": 4350, "holesWon": 12, "holesDone": 42, "parDelta": -4,  "knockouts": 92 },
+        { "player": "princegames", "place": 2, "score": 4130, "holesWon": 2,  "holesDone": 42, "parDelta": -6,  "knockouts": 124 },
+        { "player": "jester",      "place": 3, "score": 4115, "holesWon": 14, "holesDone": 42, "parDelta": 17,  "knockouts": 77 },
+        { "player": "cunder",      "place": 4, "score": 4035, "holesWon": 6,  "holesDone": 42, "parDelta": 10,  "knockouts": 111 },
+        { "player": "rogue",       "place": 5, "score": 3985, "holesWon": 2,  "holesDone": 41, "parDelta": -19, "knockouts": 95 },
+        { "player": "toiletduck",  "place": 6, "score": 3925, "holesWon": 9,  "holesDone": 39, "parDelta": 7,   "knockouts": 68 },
+        { "player": "muffluvv",    "place": 7, "score": 2900, "holesWon": 0,  "holesDone": 25, "parDelta": -4,  "knockouts": 37 }
+      ],
+      "note": "Sandman is back on top with 4350 points, his seventh gold of the season and a quick follow-up to the shared crown on Night 21. Four players finished forty-two holes, so this one was decided by who actually won them. Princegames took second on only two holes won, but his 124 knockouts led the whole lobby. Jester won the most holes again with fourteen, then gave it back with a plus seventeen par and slid to third. Rogue brought a minus nineteen par, a new league record, and still landed fifth, which is a little rude. MuffLuvv came back for her second Monday and finished twenty-five holes. Matticus, Hidden Plus and Slack sat this one out."
+    },
+    {
+      "date": "Mon Nov 30",
+      "label": "Night 24",
+      "holes": 45,
+      "image": "assets/img/nights/night-24.png",
+      "videos": [
+        { "label": "PrinceGames POV", "url": "https://youtu.be/DqXrj9_3oiw" },
+        { "label": "Cunder POV",      "url": "https://www.youtube.com/watch?v=YaYhEQu3lQQ" },
+        { "label": "PrinceGames POV (HD)", "size": "11.7 GB", "url": "https://www.arcanesanctum.xyz/assets/VideoPage/2026-11-30%2021-33-38.mkv" }
+      ],
+      "results": [
+        { "player": "sandman",     "place": 1, "score": 4295, "holesWon": 11, "holesDone": 44, "parDelta": 0,  "knockouts": 76 },
+        { "player": "toiletduck",  "place": 2, "score": 4170, "holesWon": 9,  "holesDone": 41, "parDelta": 0,  "knockouts": 69 },
+        { "player": "cunder",      "place": 3, "score": 4110, "holesWon": 5,  "holesDone": 38, "parDelta": 9,  "knockouts": 97 },
+        { "player": "princegames", "place": 4, "score": 4065, "holesWon": 11, "holesDone": 40, "parDelta": -6, "knockouts": 106 },
+        { "player": "jester",      "place": 5, "score": 3885, "holesWon": 9,  "holesDone": 40, "parDelta": 20, "knockouts": 73 },
+        { "player": "bubbabutt",   "place": 6, "score": 1030, "holesWon": 0,  "holesDone": 8,  "parDelta": 6,  "knockouts": 25 }
+      ],
+      "note": "Sandman did it again with 4295 points, his eighth gold of the season and his third in the last four Mondays. By Princegames' count he held the lead until hole 32, when the lobby hard targeted him to pull it away, and Sandman did not get fully clear until around holes 42 and 43. Princegames still tied for the most holes won with eleven, brought the best par at minus six and the most knockouts with 106, and landed fourth anyway, which is just rude. Toilet Duck grabbed second and Cunder took third after what he called a wild finish. Bubba Butt joined the lobby for the first time and played eight holes. Rogue, Matticus, MuffLuvv, Hidden Plus and Slack sat this one out."
     }
   ]
 }

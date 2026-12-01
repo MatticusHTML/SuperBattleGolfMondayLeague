@@ -485,6 +485,19 @@ body.lightbox-open{overflow:hidden}
 .video-frame-wrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;
   overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.65);z-index:1}
 .video-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-frame-wrap iframe[hidden]{display:none}
+.video-frame-wrap video{position:absolute;inset:0;width:100%;height:100%;background:#000;display:block}
+.video-frame-wrap video[hidden]{display:none}
+.video-file-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;margin-top:10px;padding:0 6px}
+.video-file-bar[hidden]{display:none}
+.video-download{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(var(--acc),.55);background:rgba(var(--acc),.1);color:var(--text);text-decoration:none;
+  font-family:var(--mono);font-size:calc(11px * var(--font-scale));letter-spacing:.12em;text-transform:uppercase;
+  transition:border-color .15s,background .15s}
+.video-download:hover{border-color:rgba(var(--acc),.9);background:rgba(var(--acc),.2)}
+.video-download:focus-visible{outline:2px solid var(--fairway);outline-offset:2px}
+.video-file-note{font-family:var(--mono);font-size:calc(10px * var(--font-scale));letter-spacing:.06em;color:var(--muted-2);
+  text-align:center;max-width:620px}
 
 /* ---- picture viewer (click any portrait) ---- */
 .gal{max-width:min(640px,94vw);background:var(--panel);border:1px solid var(--line);border-radius:14px;

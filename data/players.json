@@ -10,6 +10,7 @@
     { "slug": "slack",       "name": "Slack",       "handle": "slackandlack",        "color": "#d63d4f", "avatar": "assets/img/players/slack.png" },
     { "slug": "spacemanjosh","name": "SpacemanJosh","handle": "SpacemanJosh",        "color": "#8a5cf6", "avatar": null },
     { "slug": "muffluvv",    "name": "MuffLuvv",    "handle": "MuffLuvv",            "color": "#ff7ac8", "avatar": null },
+    { "slug": "bubbabutt",   "name": "Bubba Butt",  "handle": "Bubba Butt",          "color": "#a3e635", "avatar": null },
     { "slug": "hiddenplus",  "name": "Hidden Plus", "handle": "Hidden Plus",         "color": "#22d3ee", "avatar": "assets/img/players/hiddenplus.png" }
   ]
 }
