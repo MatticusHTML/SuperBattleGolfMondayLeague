@@ -11,6 +11,8 @@
     { "slug": "spacemanjosh","name": "SpacemanJosh","handle": "SpacemanJosh",        "color": "#8a5cf6", "avatar": null },
     { "slug": "muffluvv",    "name": "MuffLuvv",    "handle": "MuffLuvv",            "color": "#ff7ac8", "avatar": null },
     { "slug": "bubbabutt",   "name": "Bubba Butt",  "handle": "Bubba Butt",          "color": "#a3e635", "avatar": null },
-    { "slug": "hiddenplus",  "name": "Hidden Plus", "handle": "Hidden Plus",         "color": "#22d3ee", "avatar": "assets/img/players/hiddenplus.png" }
+    { "slug": "fcxshu123",   "name": "Fcxshu123",   "handle": "Fcxshu123",           "color": "#6c7bff", "avatar": null },
+    { "slug": "mrmeowgi",    "name": "Mr. Meowgi",  "handle": "Mr. Meowgi",          "color": "#d9b678", "avatar": null },
+    { "slug": "hiddenplus",  "name": "Hidden Plus","handle": "Hidden Plus",         "color": "#22d3ee", "avatar": "assets/img/players/hiddenplus.png" }
   ]
 }

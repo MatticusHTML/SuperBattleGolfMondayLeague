@@ -767,7 +767,8 @@
   // a link can be YouTube (embedded) or a direct https video file such as .mkv or .mp4 (streams in our own
   // player, with a download button). Direct files may carry an optional "size" text like "11.7 GB".
   function isVideoFileUrl(url) {
-    return /^https:\/\/[^\s"'<>]+\.(mkv|mp4|webm|mov|m4v)(\?[^\s"'<>]*)?$/i.test(String(url || ''));
+    // the file ending must be in the path itself: a watch page like watch.php?file=x.mkv is not a video file
+    return /^https:\/\/[^\s"'<>?#]+\.(mkv|mp4|webm|mov|m4v)(\?[^\s"'<>]*)?$/i.test(String(url || ''));
   }
 
   function matchVideos(m) {

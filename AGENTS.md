@@ -157,6 +157,10 @@ button warns people how big the download is:
 { "label": "PrinceGames POV (HD)", "size": "11.7 GB", "url": "https://example.com/assets/video.mkv" }
 ```
 
+A watch page is not a video file. If you are handed a link like
+`https://www.arcanesanctum.xyz/watch.php?file=NAME.mkv`, use the file behind it instead:
+`https://www.arcanesanctum.xyz/assets/VideoPage/NAME.mkv`. Check that it opens before logging it.
+
 Spaces in the link must be written as `%20`. Chrome and Edge play `.mkv` inline, Safari and Firefox
 usually do not, so for them the player shows a note and the download button still works. Those
 files live on the owner's other site, not in this repo (they are far too big for GitHub Pages).

@@ -9,7 +9,7 @@ below. To log a Monday, add a new match object to the end of `matches` and updat
   "name": "Super Battle Golf League",
   "season": "S1",
   "seasonLabel": "Season 1: Monday League",
-  "updated": "Dec 1, 2026 · afternoon PT",
+  "updated": "Dec 8, 2026 · morning PT",
   "seasonEnd": "2026-12-31",
   "matches": [
     {
@@ -434,6 +434,26 @@ below. To log a Monday, add a new match object to the end of `matches` and updat
         { "player": "bubbabutt",   "place": 6, "score": 1030, "holesWon": 0,  "holesDone": 8,  "parDelta": 6,  "knockouts": 25 }
       ],
       "note": "Sandman did it again with 4295 points, his eighth gold of the season and his third in the last four Mondays. By Princegames' count he held the lead until hole 32, when the lobby hard targeted him to pull it away, and Sandman did not get fully clear until around holes 42 and 43. Princegames still tied for the most holes won with eleven, brought the best par at minus six and the most knockouts with 106, and landed fourth anyway, which is just rude. Toilet Duck grabbed second and Cunder took third after what he called a wild finish. Bubba Butt joined the lobby for the first time and played eight holes. Rogue, Matticus, MuffLuvv, Hidden Plus and Slack sat this one out."
+    },
+    {
+      "date": "Mon Dec 7",
+      "label": "Night 25",
+      "holes": 33,
+      "image": "assets/img/nights/night-25.png",
+      "videos": [
+        { "label": "PrinceGames POV (HD)", "size": "11.7 GB", "url": "https://www.arcanesanctum.xyz/assets/VideoPage/2026-12-07%2021-31-56.mkv" }
+      ],
+      "results": [
+        { "player": "jester",      "place": 1, "score": 3000, "holesWon": 11, "holesDone": 32, "parDelta": 20, "knockouts": 44 },
+        { "player": "toiletduck",  "place": 2, "score": 2995, "holesWon": 5,  "holesDone": 28, "parDelta": -6, "knockouts": 53 },
+        { "player": "princegames", "place": 3, "score": 2905, "holesWon": 9,  "holesDone": 28, "parDelta": 8,  "knockouts": 68 },
+        { "player": "sandman",     "place": 4, "score": 2855, "holesWon": 2,  "holesDone": 27, "parDelta": 0,  "knockouts": 122 },
+        { "player": "cunder",      "place": 5, "score": 2765, "holesWon": 5,  "holesDone": 30, "parDelta": 21, "knockouts": 76 },
+        { "player": "fcxshu123",   "place": 6, "score": 2490, "holesWon": 1,  "holesDone": 24, "parDelta": 32, "knockouts": 65 },
+        { "player": "mrmeowgi",    "place": 7, "score": 2230, "holesWon": 0,  "holesDone": 20, "parDelta": 24, "knockouts": 42 },
+        { "player": "bubbabutt",   "place": 8, "score": 535,  "holesWon": 0,  "holesDone": 3,  "parDelta": 3,  "knockouts": 57 }
+      ],
+      "note": "Jester takes it by FIVE points, 3000 to 2995, on a shorter 33 hole night. That is the exact margin Jester lost by back on Night 4, so call it even. Gold number six of the season, built on a night high eleven holes won and thirty-two finished. Toilet Duck had the best par at minus six and still came up five short, which is going to sting all week. Sandman landed 122 knockouts and finished fourth, so the violence was not the problem, or maybe it was exactly the problem. Big welcome to Fcxshu123 and Mr. Meowgi for jumping straight into the chaos, and respect to Bubba Butt for finishing three holes and still racking up 57 knockouts."
     }
   ]
 }
